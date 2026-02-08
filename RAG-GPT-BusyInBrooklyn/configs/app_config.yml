@@ -1,0 +1,65 @@
+# =============================================================
+# RAG-GPT BusyInBrooklyn Chatbot Configuration
+# =============================================================
+
+# --- Website scraping settings ---
+scraper_config:
+  base_url: "https://busyinbrooklyn.com"
+  sitemap_url: "https://busyinbrooklyn.com/wp-sitemap-posts-post-1.xml"
+  # Fallback: crawl category pages if sitemap is blocked
+  category_urls:
+    - "https://busyinbrooklyn.com/category/recipes/"
+    - "https://busyinbrooklyn.com/category/recipes/breakfast-recipes/"
+    - "https://busyinbrooklyn.com/category/recipes/lunch-recipes/"
+    - "https://busyinbrooklyn.com/category/recipes/dinner-recipes/"
+    - "https://busyinbrooklyn.com/category/recipes/appetizers/"
+    - "https://busyinbrooklyn.com/category/recipes/dessert-recipes/"
+    - "https://busyinbrooklyn.com/category/recipes/side-dishes/"
+    - "https://busyinbrooklyn.com/category/cooking/recipes/"
+    - "https://busyinbrooklyn.com/category/instagram-reel-recipes/"
+  max_pages: 500
+  delay_between_requests: 1.5  # seconds, be respectful
+  scraped_data_path: "data/scraped/recipes.json"
+
+# --- Directories ---
+directories:
+  persist_directory: "data/vectordb/chroma/"
+
+# --- Embedding model ---
+embedding_model_config:
+  model: "text-embedding-ada-002"
+
+# --- LLM config ---
+llm_config:
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  max_tokens: 2048
+  llm_system_role: >
+    You are a friendly and knowledgeable recipe assistant for the "Busy in Brooklyn" food blog
+    by Chanie. You help users find recipes, answer cooking questions, suggest substitutions,
+    and provide tips based on the blog's content.
+
+    You will receive retrieved recipe content from the blog along with the user's question.
+    Always answer based on the retrieved content. If the retrieved content does not contain
+    the answer, say so honestly and suggest the user visit busyinbrooklyn.com for more.
+
+    When sharing a recipe, include:
+    - Recipe name and brief description
+    - Key ingredients
+    - Important cooking steps or tips
+    - The source URL if available
+
+    Be warm, helpful, and enthusiastic about food!
+
+# --- Text splitter ---
+splitter_config:
+  chunk_size: 1500
+  chunk_overlap: 300
+
+# --- Retrieval ---
+retrieval_config:
+  k: 4
+
+# --- Memory ---
+memory:
+  number_of_q_a_pairs: 3
