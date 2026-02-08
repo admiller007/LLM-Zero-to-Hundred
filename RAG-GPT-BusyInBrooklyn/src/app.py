@@ -112,8 +112,8 @@ with gr.Blocks(
                    (respecting rate limits)
                 2. **Chunking**: Content is split into manageable chunks using
                    RecursiveCharacterTextSplitter
-                3. **Embedding**: Chunks are embedded locally using HuggingFace
-                   sentence-transformers (all-MiniLM-L6-v2) - no API key needed
+                3. **Embedding**: Chunks are embedded locally using GPTasty/TastyRecipeEmbedder,
+                   a recipe-specialized embedding model - no API key needed
                 4. **Storage**: Embeddings are stored in a ChromaDB vector database
                 5. **Retrieval**: When you ask a question, the most relevant chunks are
                    retrieved via similarity search

@@ -24,7 +24,7 @@ busyinbrooklyn.com
 **Pipeline:**
 1. **Scrape** — Crawl busyinbrooklyn.com via sitemap or category pagination
 2. **Chunk** — Split content with `RecursiveCharacterTextSplitter`
-3. **Embed** — Vectorize locally with HuggingFace `all-MiniLM-L6-v2` (free, no API key)
+3. **Embed** — Vectorize locally with `GPTasty/TastyRecipeEmbedder` (recipe-specialized, free)
 4. **Store** — Persist in ChromaDB
 5. **Retrieve** — Similarity search on user queries (top-k)
 6. **Generate** — DeepSeek synthesizes answers from retrieved content
@@ -115,7 +115,7 @@ All settings are in `configs/app_config.yml`:
 |---------|---------|-------------|
 | `llm_config.model` | `deepseek-chat` | DeepSeek model for chat |
 | `llm_config.base_url` | `https://api.deepseek.com` | DeepSeek API endpoint |
-| `embedding_model_config.model` | `all-MiniLM-L6-v2` | Local HuggingFace embedding model |
+| `embedding_model_config.model` | `GPTasty/TastyRecipeEmbedder` | Recipe-specialized local embedding model |
 | `splitter_config.chunk_size` | `1500` | Characters per chunk |
 | `splitter_config.chunk_overlap` | `300` | Overlap between chunks |
 | `retrieval_config.k` | `4` | Number of chunks retrieved |
@@ -125,7 +125,7 @@ All settings are in `configs/app_config.yml`:
 ## Tech Stack
 
 - **LLM:** DeepSeek (`deepseek-chat`) via OpenAI-compatible API
-- **Embeddings:** HuggingFace `all-MiniLM-L6-v2` (runs locally, free)
+- **Embeddings:** `GPTasty/TastyRecipeEmbedder` (recipe-specialized, runs locally, free)
 - **Vector Store:** ChromaDB
 - **Scraping:** requests + BeautifulSoup4
 - **Framework:** LangChain

@@ -27,7 +27,7 @@ directories:
 
 # --- Embedding model (runs locally, no API key needed) ---
 embedding_model_config:
-  model: "all-MiniLM-L6-v2"  # HuggingFace sentence-transformers model
+  model: "GPTasty/TastyRecipeEmbedder"  # Recipe-specialized sentence-transformers model (768-dim)
 
 # --- LLM config (DeepSeek) ---
 llm_config:
