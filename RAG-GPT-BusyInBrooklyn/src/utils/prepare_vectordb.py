@@ -1,5 +1,6 @@
 """
 Prepares a ChromaDB vector database from scraped Busy in Brooklyn content.
+Uses local HuggingFace embeddings (no API key needed for embedding).
 """
 
 import json
@@ -8,7 +9,7 @@ from typing import List
 
 from langchain_community.vectorstores import Chroma
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain_openai import OpenAIEmbeddings
+from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain.schema import Document
 
 from utils.load_config import LoadConfig
@@ -24,9 +25,9 @@ class PrepareVectorDB:
             chunk_overlap=self.cfg.chunk_overlap,
             separators=["\n\n", "\n", ". ", " ", ""],
         )
-        self.embedding = OpenAIEmbeddings(
-            model=self.cfg.embedding_model,
-            openai_api_key=self.cfg.openai_api_key,
+        # Local HuggingFace embeddings - runs on CPU, no API key needed
+        self.embedding = HuggingFaceEmbeddings(
+            model_name=self.cfg.embedding_model,
         )
 
     def _load_scraped_data(self, path: str = None) -> List[Document]:

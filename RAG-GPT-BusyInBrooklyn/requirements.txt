@@ -1,9 +1,11 @@
 # Core LLM & RAG
 openai>=1.12.0
 langchain>=0.1.0
-langchain-openai>=0.0.5
 langchain-community>=0.0.10
 chromadb>=0.4.22
+
+# Local embeddings (no API key needed)
+sentence-transformers>=2.2.2
 
 # Web scraping
 requests>=2.31.0

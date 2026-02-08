@@ -25,13 +25,14 @@ scraper_config:
 directories:
   persist_directory: "data/vectordb/chroma/"
 
-# --- Embedding model ---
+# --- Embedding model (runs locally, no API key needed) ---
 embedding_model_config:
-  model: "text-embedding-ada-002"
+  model: "all-MiniLM-L6-v2"  # HuggingFace sentence-transformers model
 
-# --- LLM config ---
+# --- LLM config (DeepSeek) ---
 llm_config:
-  model: "gpt-4o-mini"
+  model: "deepseek-chat"
+  base_url: "https://api.deepseek.com"
   temperature: 0.3
   max_tokens: 2048
   llm_system_role: >

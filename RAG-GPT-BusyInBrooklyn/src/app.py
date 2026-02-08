@@ -112,19 +112,20 @@ with gr.Blocks(
                    (respecting rate limits)
                 2. **Chunking**: Content is split into manageable chunks using
                    RecursiveCharacterTextSplitter
-                3. **Embedding**: Chunks are embedded using OpenAI's text-embedding-ada-002
+                3. **Embedding**: Chunks are embedded locally using HuggingFace
+                   sentence-transformers (all-MiniLM-L6-v2) - no API key needed
                 4. **Storage**: Embeddings are stored in a ChromaDB vector database
                 5. **Retrieval**: When you ask a question, the most relevant chunks are
                    retrieved via similarity search
-                6. **Generation**: GPT synthesizes a helpful answer from the retrieved content
+                6. **Generation**: DeepSeek synthesizes a helpful answer from the retrieved content
 
                 ### Architecture
 
                 Built using the **RAG-GPT** pattern from
                 [LLM-Zero-to-Hundred](https://github.com/Farzad-R/LLM-Zero-to-Hundred),
-                adapted for web content scraping.
+                adapted for web content scraping with DeepSeek as the LLM.
 
-                **Stack:** Python, LangChain, ChromaDB, OpenAI, Gradio, BeautifulSoup
+                **Stack:** Python, LangChain, ChromaDB, DeepSeek, HuggingFace, Gradio, BeautifulSoup
                 """
             )
 

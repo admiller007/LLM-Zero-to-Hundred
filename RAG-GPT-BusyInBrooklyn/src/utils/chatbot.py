@@ -1,20 +1,24 @@
 """
 Chatbot module: retrieves relevant recipe content from ChromaDB
-and generates responses using OpenAI GPT.
+and generates responses using DeepSeek.
 """
 
 import os
 from typing import List, Tuple
 
 from langchain_community.vectorstores import Chroma
-from langchain_openai import OpenAIEmbeddings
+from langchain_community.embeddings import HuggingFaceEmbeddings
 from openai import OpenAI
 
 from utils.load_config import LoadConfig
 
 APPCFG = LoadConfig()
 
-client = OpenAI(api_key=APPCFG.openai_api_key)
+# DeepSeek uses an OpenAI-compatible API
+client = OpenAI(
+    api_key=APPCFG.deepseek_api_key,
+    base_url=APPCFG.llm_base_url,
+)
 
 
 class ChatBot:
@@ -27,7 +31,7 @@ class ChatBot:
         temperature: float = 0.3,
     ) -> Tuple:
         """
-        Generate a response using retrieved recipe content + GPT.
+        Generate a response using retrieved recipe content + DeepSeek.
 
         Returns:
             Tuple of (empty string, updated chatbot history, references markdown)
@@ -46,10 +50,9 @@ class ChatBot:
             )
             return "", chatbot, None
 
-        # Load vectorDB and search
-        embedding = OpenAIEmbeddings(
-            model=APPCFG.embedding_model,
-            openai_api_key=APPCFG.openai_api_key,
+        # Load vectorDB with local HuggingFace embeddings
+        embedding = HuggingFaceEmbeddings(
+            model_name=APPCFG.embedding_model,
         )
         vectordb = Chroma(
             persist_directory=APPCFG.persist_directory,
@@ -64,7 +67,7 @@ class ChatBot:
         question = f"# User question:\n{message}"
         prompt = f"{chat_history}{retrieved_content}\n\n{question}"
 
-        # Call GPT
+        # Call DeepSeek
         response = client.chat.completions.create(
             model=APPCFG.llm_model,
             messages=[

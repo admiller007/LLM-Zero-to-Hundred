@@ -16,7 +16,7 @@ busyinbrooklyn.com
   └─────────────┘     └──────────────┘     └─────┬─────┘
                                                   │
   ┌─────────────┐     ┌──────────────┐            │
-  │  Gradio UI  │◀───▶│  GPT (RAG)   │◀───────────┘
+  │  Gradio UI  │◀───▶│ DeepSeek RAG │◀───────────┘
   │  (Chat App) │     │  + Retrieval  │  similarity search
   └─────────────┘     └──────────────┘
 ```
@@ -24,10 +24,10 @@ busyinbrooklyn.com
 **Pipeline:**
 1. **Scrape** — Crawl busyinbrooklyn.com via sitemap or category pagination
 2. **Chunk** — Split content with `RecursiveCharacterTextSplitter`
-3. **Embed** — Vectorize with OpenAI `text-embedding-ada-002`
+3. **Embed** — Vectorize locally with HuggingFace `all-MiniLM-L6-v2` (free, no API key)
 4. **Store** — Persist in ChromaDB
 5. **Retrieve** — Similarity search on user queries (top-k)
-6. **Generate** — GPT synthesizes answers from retrieved content
+6. **Generate** — DeepSeek synthesizes answers from retrieved content
 
 ## Setup
 
@@ -38,11 +38,12 @@ cd RAG-GPT-BusyInBrooklyn
 pip install -r requirements.txt
 ```
 
-### 2. Configure API key
+### 2. Configure DeepSeek API key
 
 ```bash
 cp .env.example .env
-# Edit .env and add your OpenAI API key
+# Edit .env and add your DeepSeek API key
+# Get one at https://platform.deepseek.com/api_keys
 ```
 
 ### 3. Scrape and index
@@ -112,8 +113,9 @@ All settings are in `configs/app_config.yml`:
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `llm_config.model` | `gpt-4o-mini` | OpenAI model for chat |
-| `embedding_model_config.model` | `text-embedding-ada-002` | Embedding model |
+| `llm_config.model` | `deepseek-chat` | DeepSeek model for chat |
+| `llm_config.base_url` | `https://api.deepseek.com` | DeepSeek API endpoint |
+| `embedding_model_config.model` | `all-MiniLM-L6-v2` | Local HuggingFace embedding model |
 | `splitter_config.chunk_size` | `1500` | Characters per chunk |
 | `splitter_config.chunk_overlap` | `300` | Overlap between chunks |
 | `retrieval_config.k` | `4` | Number of chunks retrieved |
@@ -122,8 +124,8 @@ All settings are in `configs/app_config.yml`:
 
 ## Tech Stack
 
-- **LLM:** OpenAI GPT-4o-mini (configurable)
-- **Embeddings:** OpenAI text-embedding-ada-002
+- **LLM:** DeepSeek (`deepseek-chat`) via OpenAI-compatible API
+- **Embeddings:** HuggingFace `all-MiniLM-L6-v2` (runs locally, free)
 - **Vector Store:** ChromaDB
 - **Scraping:** requests + BeautifulSoup4
 - **Framework:** LangChain

@@ -26,12 +26,13 @@ class LoadConfig:
             here(app_config["directories"]["persist_directory"])
         )
 
-        # Embedding
+        # Embedding (local HuggingFace model - no API key needed)
         self.embedding_model = app_config["embedding_model_config"]["model"]
 
-        # LLM
+        # LLM (DeepSeek)
         llm = app_config["llm_config"]
         self.llm_model = llm["model"]
+        self.llm_base_url = llm["base_url"]
         self.llm_system_role = llm["llm_system_role"]
         self.temperature = llm["temperature"]
         self.max_tokens = llm["max_tokens"]
@@ -46,11 +47,12 @@ class LoadConfig:
         # Memory
         self.number_of_q_a_pairs = app_config["memory"]["number_of_q_a_pairs"]
 
-        # Validate API key
-        self.openai_api_key = os.getenv("OPENAI_API_KEY")
-        if not self.openai_api_key:
+        # Validate DeepSeek API key
+        self.deepseek_api_key = os.getenv("DEEPSEEK_API_KEY")
+        if not self.deepseek_api_key:
             raise ValueError(
-                "OPENAI_API_KEY not found. Set it in your .env file or environment."
+                "DEEPSEEK_API_KEY not found. Set it in your .env file or environment. "
+                "Get a key at https://platform.deepseek.com/api_keys"
             )
 
     def create_directory(self, directory_path: str):
