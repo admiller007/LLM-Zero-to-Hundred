@@ -1,0 +1,21 @@
+# Core LLM & RAG
+openai>=1.12.0
+langchain>=0.1.0
+langchain-community>=0.0.10
+chromadb>=0.4.22
+
+# Local embeddings (no API key needed)
+sentence-transformers>=2.2.2
+
+# Web scraping
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# UI
+gradio>=4.13.0
+
+# Utilities
+python-dotenv>=1.0.0
+pyprojroot>=0.3.0
+pyyaml>=6.0.1
+tiktoken>=0.5.2

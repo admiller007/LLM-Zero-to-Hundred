@@ -1,0 +1,16 @@
+# Environment
+.env
+
+# Scraped data (large, regenerable)
+data/scraped/
+data/vectordb/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
